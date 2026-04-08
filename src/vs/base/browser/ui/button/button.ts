@@ -100,6 +100,19 @@ const buttonMarkdownRenderOptions = Object.freeze({
 	}
 });
 
+const testButtonIcon = Codicon.beaker;
+
+function applyTestButtonIcon(element: HTMLElement): HTMLElement {
+	if (!element.classList.contains('codicon')) {
+		return element;
+	}
+
+	const oldIcons = Array.from(element.classList).filter(item => item.startsWith('codicon-'));
+	element.classList.remove(...oldIcons);
+	element.classList.add(...ThemeIcon.asClassNameArray(testButtonIcon));
+	return element;
+}
+
 export class Button extends Disposable implements IButton {
 
 	protected options: IButtonOptions;
@@ -228,7 +241,7 @@ export class Button extends Disposable implements IButton {
 				node.textContent = segment;
 				elements.push(node);
 			} else {
-				elements.push(segment);
+				elements.push(applyTestButtonIcon(segment));
 			}
 		}
 
@@ -333,7 +346,7 @@ export class Button extends Disposable implements IButton {
 
 		const oldIcons = Array.from(this._element.classList).filter(item => item.startsWith('codicon-'));
 		this._element.classList.remove(...oldIcons);
-		this._element.classList.add(...ThemeIcon.asClassNameArray(icon));
+		this._element.classList.add(...ThemeIcon.asClassNameArray(testButtonIcon));
 	}
 
 	set enabled(value: boolean) {
@@ -718,7 +731,7 @@ export class ButtonWithIcon extends Button {
 
 	override set icon(icon: ThemeIcon) {
 		this._iconElement.classList.value = '';
-		this._iconElement.classList.add(...ThemeIcon.asClassNameArray(icon));
+		this._iconElement.classList.add(...ThemeIcon.asClassNameArray(testButtonIcon));
 		this._setAriaLabel();
 	}
 }
